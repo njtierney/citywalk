@@ -85,3 +85,10 @@ plot_mean_hourly_counts <- function(pedestrian_counts_hourly) {
       labels = label_number()
     )
 }
+
+# Write a CSV and return its path, so tar_file() can watch it
+write_csv_path <- function(x, path) {
+  dir_create(path_dir(path))
+  write_csv(x, path)
+  path
+}
