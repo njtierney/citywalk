@@ -1,4 +1,4 @@
-# When is the city busiest? A first look at pedestrian counts, September 2026.
+# When is the city busiest? A first look at pedestrian counts, September and October 2026.
 
 # ---- packages ----
 library(fs)
@@ -8,7 +8,11 @@ library(tidyverse)
 library(visdat)
 
 # ---- read ----
-pedestrian_counts_raw <- read_csv("data-raw/pedestrian-counts-2026-09.csv") |>
+# read_csv() reads several files at once, and stacks them
+pedestrian_counts_raw <- read_csv(c(
+  "data-raw/pedestrian-counts-2026-09.csv",
+  "data-raw/pedestrian-counts-2026-10.csv"
+)) |>
   clean_names()
 
 sensors <- read_csv("data-raw/sensor-locations.csv") |>
