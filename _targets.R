@@ -9,7 +9,8 @@ tar_assign({
   # Paths relative to the project root, not here()
   pedestrian_counts_paths <- c(
     "data-raw/pedestrian-counts-2026-09.csv",
-    "data-raw/pedestrian-counts-2026-10.csv"
+    "data-raw/pedestrian-counts-2026-10.csv",
+    "data-raw/pedestrian-counts-2026-11.csv"
   ) |>
     tar_file()
 
