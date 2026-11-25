@@ -25,12 +25,17 @@ tidy_counts <- function(pedestrian_counts_raw, sensors) {
   pedestrian_counts
 }
 
-# The total count at each sensor on each day
-daily_counts <- function(pedestrian_counts) {
+# The total count at each sensor on each day. A day with hours missing is
+# dropped: a day has 24 hours, or 23 on the day the clocks go forward.
+daily_counts <- function(pedestrian_counts, min_hours = 23) {
   pedestrian_counts |>
     group_by(sensor, date, day_type) |>
-    summarise(count = sum(count)) |>
-    ungroup()
+    summarise(
+      count = sum(count),
+      hours = n()
+    ) |>
+    ungroup() |>
+    filter(hours >= min_hours)
 }
 
 # The average count in each hour of the day, at each sensor, on weekdays and
