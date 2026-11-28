@@ -20,4 +20,10 @@ tar_assign({
     tar_target()
 
   sensors <- read_csv(sensors_path) |> clean_names() |> tar_target()
+
+  # ---- tidy ----
+  pedestrian_counts <- tidy_counts(pedestrian_counts_raw, sensors) |>
+    tar_target()
+
+  pedestrian_counts_daily <- daily_counts(pedestrian_counts) |> tar_target()
 })
