@@ -26,4 +26,13 @@ tar_assign({
     tar_target()
 
   pedestrian_counts_daily <- daily_counts(pedestrian_counts) |> tar_target()
+
+  pedestrian_counts_hourly <- mean_hourly_counts(pedestrian_counts) |>
+    tar_target()
+
+  # ---- plots ----
+  # plots using `+` must go inside tar_target(), or be functions
+  gg_daily_box <- plot_daily_counts_box(pedestrian_counts_daily) |> tar_target()
+
+  gg_hourly <- plot_mean_hourly_counts(pedestrian_counts_hourly) |> tar_target()
 })
