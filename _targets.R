@@ -36,4 +36,7 @@ tar_assign({
   gg_daily_box <- plot_daily_counts_box(pedestrian_counts_daily) |> tar_target()
 
   gg_hourly <- plot_mean_hourly_counts(pedestrian_counts_hourly) |> tar_target()
+
+  # ---- outputs ----
+  report <- tar_quarto(path = "docs/report.qmd")
 })

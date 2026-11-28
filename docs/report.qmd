@@ -1,0 +1,34 @@
+---
+title: "When is Melbourne busiest?"
+format:
+  html:
+    embed-resources: true
+---
+
+```{r}
+#| label: libraries
+library(here)
+source(here("packages.R"))
+```
+
+```{r}
+#| label: load-targets
+# Write target names out in full, so tar_quarto() can find them
+tar_load(
+  c(
+    gg_daily_box
+  ),
+  store = here("_targets")
+)
+```
+
+Nine of the City of Melbourne's pedestrian sensors, from September to November 2026.
+
+## Daily boxplot
+
+```{r}
+#| label: daily-box
+gg_daily_box
+```
+
+Data: City of Melbourne, [Pedestrian Counting System](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/), licensed under CC BY 4.0.
