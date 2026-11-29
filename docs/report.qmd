@@ -16,7 +16,8 @@ source(here("packages.R"))
 # Write target names out in full, so tar_quarto() can find them
 tar_load(
   c(
-    gg_daily_box
+    gg_daily_box,
+    gg_hourly
   ),
   store = here("_targets")
 )
@@ -29,6 +30,13 @@ Nine of the City of Melbourne's pedestrian sensors, from September to November 2
 ```{r}
 #| label: daily-box
 gg_daily_box
+```
+
+## Hourly
+
+```{r}
+#| label: hourly
+gg_hourly
 ```
 
 Data: City of Melbourne, [Pedestrian Counting System](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/), licensed under CC BY 4.0.
