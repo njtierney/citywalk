@@ -32,3 +32,29 @@ daily_counts <- function(pedestrian_counts) {
     summarise(count = sum(count)) |>
     ungroup()
 }
+
+# The spread of daily counts at each sensor, busiest sensor at the top
+plot_daily_counts_box <- function(pedestrian_counts_daily) {
+  # relevel the order of sensors by mean count
+  sensor_order <- pedestrian_counts_daily |>
+    group_by(sensor, day_type) |>
+    summarise(mean_count = mean(count)) |>
+    ungroup() |>
+    mutate(
+      sensor = fct_infreq(sensor, w = mean_count)
+    )
+
+  pedestrian_counts_daily_ordered <- pedestrian_counts_daily |>
+    mutate(
+      sensor = factor(sensor, levels = rev(levels(sensor_order$sensor)))
+    )
+
+  ggplot(
+    pedestrian_counts_daily_ordered,
+    aes(x = count, y = sensor, fill = day_type)
+  ) +
+    geom_boxplot() +
+    scale_x_continuous(
+      labels = label_number()
+    )
+}
