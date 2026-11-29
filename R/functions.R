@@ -33,6 +33,15 @@ daily_counts <- function(pedestrian_counts) {
     ungroup()
 }
 
+# The average count in each hour of the day, at each sensor, on weekdays and
+# on weekends
+mean_hourly_counts <- function(pedestrian_counts) {
+  pedestrian_counts |>
+    group_by(sensor, day_type, hour) |>
+    summarise(mean_count = mean(count)) |>
+    ungroup()
+}
+
 # The spread of daily counts at each sensor, busiest sensor at the top
 plot_daily_counts_box <- function(pedestrian_counts_daily) {
   # relevel the order of sensors by mean count
@@ -55,6 +64,19 @@ plot_daily_counts_box <- function(pedestrian_counts_daily) {
   ) +
     geom_boxplot() +
     scale_x_continuous(
+      labels = label_number()
+    )
+}
+
+# The average count in each hour of the day at each sensor
+plot_mean_hourly_counts <- function(pedestrian_counts_hourly) {
+  ggplot(
+    pedestrian_counts_hourly,
+    aes(x = hour, y = mean_count, colour = day_type)
+  ) +
+    geom_line() +
+    facet_wrap(vars(sensor)) +
+    scale_y_continuous(
       labels = label_number()
     )
 }
