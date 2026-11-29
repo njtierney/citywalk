@@ -24,3 +24,11 @@ tidy_counts <- function(pedestrian_counts_raw, sensors) {
 
   pedestrian_counts
 }
+
+# The total count at each sensor on each day
+daily_counts <- function(pedestrian_counts) {
+  pedestrian_counts |>
+    group_by(sensor, date, day_type) |>
+    summarise(count = sum(count)) |>
+    ungroup()
+}

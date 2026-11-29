@@ -13,3 +13,4 @@ pedestrian_counts_raw <- read_csv(c(
 sensors <- read_csv("data-raw/sensor-locations.csv") |> clean_names()
 
 pedestrian_counts <- tidy_counts(pedestrian_counts_raw, sensors)
+pedestrian_counts_daily <- daily_counts(pedestrian_counts)
